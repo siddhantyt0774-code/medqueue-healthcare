@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedQueue — Less Waiting. Better Care.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <span>+</span> MedQueue
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <button class="nav-btn" onclick="openPatient()">Join Queue</button>
+        <button class="nav-outline" onclick="openClinic()">Clinic</button>
+    </nav>
+</header>
+
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <div class="badge">SMART HEALTHCARE QUEUE</div>
+
+        <h1>
+            Less Waiting.<br>
+            <span>Better Care.</span>
+        </h1>
+
+        <p>
+            MedQueue helps patients understand their place in line
+            and helps clinics manage queues more efficiently.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="primary-btn" onclick="openPatient()">
+                Join Queue →
+            </button>
+
+            <button class="secondary-btn" onclick="openClinic()">
+                Clinic Dashboard
+            </button>
+        </div>
+    </div>
+
+    <div class="queue-preview">
+
+        <div class="preview-header">
+            <div>
+                <small>LIVE QUEUE</small>
+                <h3>City Care Clinic</h3>
+            </div>
+
+            <div class="live-dot">
+                ● LIVE
+            </div>
+        </div>
+
+        <div class="current-box">
+            <span>NOW SERVING</span>
+            <strong id="previewCurrent">24</strong>
+            <small>Dr. Mehta</small>
+        </div>
+
+        <div class="preview-row">
+            <div>
+                <small>YOUR TOKEN</small>
+                <strong id="previewNext">27</strong>
+            </div>
+
+            <div>
+                <small>EST. WAIT</small>
+                <strong id="previewWait">15 min</strong>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="features" id="features">
+
+    <div class="section-heading">
+        <span>WHY MEDQUEUE</span>
+        <h2>Queue management made simple.</h2>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="icon">🎟️</div>
+            <h3>Digital Tokens</h3>
+            <p>Patients can join the queue without standing in a physical line.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">⏱️</div>
+            <h3>Wait Estimation</h3>
+            <p>See how many patients are ahead and get an estimated waiting time.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📊</div>
+            <h3>Clinic Dashboard</h3>
+            <p>Clinics can manage, call, complete and skip queue tokens.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="how" id="how">
+
+    <div class="section-heading">
+        <span>HOW IT WORKS</span>
+        <h2>Three simple steps.</h2>
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <b>01</b>
+            <h3>Choose Doctor</h3>
+            <p>Select the clinic and doctor you want to visit.</p>
+        </div>
+
+        <div class="step">
+            <b>02</b>
+            <h3>Get Your Token</h3>
+            <p>Join the digital queue and receive your token number.</p>
+        </div>
+
+        <div class="step">
+            <b>03</b>
+            <h3>Track Your Turn</h3>
+            <p>Track your position and estimated waiting time.</p>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- PATIENT MODAL -->
+
+<div class="modal" id="patientModal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closeModals()">×</button>
+
+        <div class="modal-title">
+            <span>👤</span>
+            <div>
+                <h2>Join Queue</h2>
+                <p>Get your digital token</p>
+            </div>
+        </div>
+
+        <label>Clinic</label>
+
+        <select id="patientClinic">
+            <option value="City Care Clinic">City Care Clinic</option>
+            <option value="HealthPlus Clinic">HealthPlus Clinic</option>
+        </select>
+
+        <label>Doctor</label>
+
+        <select id="patientDoctor">
+            <option value="Dr. Mehta">Dr. Mehta</option>
+            <option value="Dr. Patel">Dr. Patel</option>
+            <option value="Dr. Shah">Dr. Shah</option>
+        </select>
+
+        <label>Your Name</label>
+
+        <input
+            type="text"
+            id="patientName"
+            placeholder="Enter your name"
+        >
+
+        <button class="full-btn" onclick="joinQueue()">
+            Generate Token
+        </button>
+
+        <div id="patientResult" class="result hidden"></div>
+
+    </div>
+
+</div>
+
+
+<!-- CLINIC MODAL -->
+
+<div class="modal" id="clinicModal">
+
+    <div class="modal-box clinic-box">
+
+        <button class="close" onclick="closeModals()">×</button>
+
+        <div class="modal-title">
+            <span>🏥</span>
+            <div>
+                <h2>Clinic Dashboard</h2>
+                <p>Manage today's queue</p>
+            </div>
+        </div>
+
+        <label>Select Doctor</label>
+
+        <select id="clinicDoctor" onchange="renderDashboard()">
+            <option value="Dr. Mehta">Dr. Mehta</option>
+            <option value="Dr. Patel">Dr. Patel</option>
+            <option value="Dr. Shah">Dr. Shah</option>
+        </select>
+
+        <div class="stats">
+
+            <div class="stat">
+                <small>NOW</small>
+                <strong id="currentToken">24</strong>
+            </div>
+
+            <div class="stat">
+                <small>WAITING</small>
+                <strong id="waitingCount">3</strong>
+            </div>
+
+            <div class="stat">
+                <small>COMPLETED</small>
+                <strong id="completedCount">0</strong>
+            </div>
+
+        </div>
+
+        <div class="dashboard-actions">
+
+            <button class="call-btn" onclick="callNext()">
+                ▶ Call Next
+            </button>
+
+        </div>
+
+        <h3 class="queue-title">Today's Queue</h3>
+
+        <div id="dashboardQueue" class="dashboard-queue"></div>
+
+    </div>
+
+</div>
+
+
+<footer>
+    <div class="logo">
+        <span>+</span> MedQueue
+    </div>
+
+    <p>Less Waiting. Better Care.</p>
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

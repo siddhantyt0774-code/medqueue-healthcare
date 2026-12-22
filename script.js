@@ -1,4 +1,4 @@
-const API = "http://localhost:3000/api";
+const API = "/api";
 
 
 // =========================
@@ -141,7 +141,7 @@ async function joinQueue() {
         console.error(error);
 
         alert(
-            "Backend se connection nahi ho pa raha. Check karo ki server.js running hai."
+            "Unable to connect to the server. Please try again."
         );
 
     }
@@ -375,7 +375,7 @@ async function callNext() {
         console.error(error);
 
         alert(
-            "Backend se connection nahi ho pa raha."
+            "Unable to connect to the server. Please try again."
         );
 
     }
